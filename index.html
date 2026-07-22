@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>文境AI Pro - AI文案生成器</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 文境 AI Pro</h1>
+
+<p class="desc">
+一句话生成爆款文案
+</p>
+
+
+<textarea id="input"
+placeholder="例如：帮我写一个卖咖啡的小红书爆款文案">
+</textarea>
+
+
+<div class="types">
+
+<button onclick="setType('小红书')">小红书</button>
+<button onclick="setType('抖音')">抖音</button>
+<button onclick="setType('公众号')">公众号</button>
+<button onclick="setType('广告')">广告</button>
+
+</div>
+
+
+<button class="generate" onclick="generate()">
+✨ 一键生成
+</button>
+
+
+<div class="result">
+
+<h3>AI生成结果</h3>
+
+<p id="output">
+等待生成...
+</p>
+
+</div>
+
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
