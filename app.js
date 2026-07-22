@@ -6,50 +6,38 @@ function setType(t){
 type=t;
 
 }
-
-
-function generate(){
+async function generate(){
 
 let input=document.getElementById("input").value;
 
+let output=document.getElementById("output");
 
-if(!input){
-
-alert("请输入主题");
-
-return;
-
-}
+output.innerText="AI正在创作中...";
 
 
-let text=`
+let res=await fetch("/api/generate",{
 
-【${type}爆款文案】
+method:"POST",
 
-标题：
+headers:{
+"Content-Type":"application/json"
+},
 
-${input}
+body:JSON.stringify({
 
+prompt:input,
 
-正文：
+type:type
 
-🔥 你有没有发现？
+})
 
-很多人忽略了这个细节。
-
-真正优秀的人，都在偷偷提升自己。
-
-今天分享一个简单的方法：
-
-${input}
-
-坚持做下去，你会发现改变。
-
-#成长 #生活 #分享
-
-`;
+});
 
 
-document.getElementById("output").innerText=text;
+let data=await res.json();
+
+
+output.innerText=data.result;
 
 }
+
